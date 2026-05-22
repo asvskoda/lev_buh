@@ -97,6 +97,8 @@ return [
                 'about' => 'main/about/index',
                 'serve' => 'main/serve/index',
                 'price' => 'main/price/index',
+                'lending' => 'main/lending/index',
+                'lending/create-consulting' => 'main/lending/create-consulting',
                 'testimonial' => 'main/testimonial/index',
                 'consulting' => 'admin/consulting/index',
                 'article' => 'admin/article/index',
