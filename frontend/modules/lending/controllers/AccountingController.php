@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace frontend\modules\main\controllers;
+namespace frontend\modules\lending\controllers;
 
 use common\helpers\LogHelper;
 use common\modules\notifications\services\ConsultingService;
@@ -12,9 +12,9 @@ use yii\web\Controller;
 use yii\web\Request;
 use yii\web\Response;
 
-final class LendingController extends Controller
+final class AccountingController extends Controller
 {
-    public $layout = 'lending-layout';
+    public $layout = 'accounting';
 
     public function actionIndex()
     {

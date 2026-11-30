@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace frontend\modules\main\assets;
+namespace frontend\modules\lending\assets;
 
 use yii\web\AssetBundle;
 
-final class LendingAsset extends AssetBundle
+final class AccountingAsset extends AssetBundle
 {
-    public $sourcePath = '@frontend/modules/main/web/lending';
+    public $sourcePath = '@frontend/modules/lending/web/accounting';
 
     public $css = [
-        'css/lending.css',
+        'css/accounting.css',
     ];
 
     public $js = [
-        'js/lending.js',
+        'js/accounting.js',
     ];
 
     public $depends = [

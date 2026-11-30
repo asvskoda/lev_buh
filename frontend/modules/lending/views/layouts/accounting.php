@@ -1,6 +1,6 @@
 <?php
 
-use frontend\modules\main\assets\LendingAsset;
+use frontend\modules\lending\assets\AccountingAsset;
 use yii\bootstrap\Html;
 use yii\helpers\Url;
 use yii\web\View;
@@ -8,7 +8,7 @@ use yii\web\View;
 /** @var View $this */
 /** @var string $content */
 
-$lendingAsset = LendingAsset::register($this);
+$accountingAsset = AccountingAsset::register($this);
 
 $this->registerLinkTag(['rel' => 'canonical', 'href' => Url::canonical()]);
 $this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
@@ -20,7 +20,7 @@ $this->registerLinkTag([
 $this->registerLinkTag([
     'rel' => 'icon',
     'type' => 'image/webp',
-    'href' => $lendingAsset->baseUrl . '/images/icon-round.webp',
+    'href' => $accountingAsset->baseUrl . '/images/icon-round.webp',
 ]);
 ?>
 <?php $this->beginPage() ?>

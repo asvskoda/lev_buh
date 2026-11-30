@@ -2,6 +2,7 @@
 
 use yii\helpers\ArrayHelper;
 use frontend\modules\admin\AdminModule;
+use frontend\modules\lending\LendingModule;
 use frontend\modules\main\MainModule;
 use yii\i18n\PhpMessageSource;
 use yii\web\JsonResponseFormatter;
@@ -97,8 +98,8 @@ return [
                 'about' => 'main/about/index',
                 'serve' => 'main/serve/index',
                 'price' => 'main/price/index',
-                'lending' => 'main/lending/index',
-                'lending/create-consulting' => 'main/lending/create-consulting',
+                'accounting' => 'lending/accounting/index',
+                'accounting/create-consulting' => 'lending/accounting/create-consulting',
                 'testimonial' => 'main/testimonial/index',
                 'consulting' => 'admin/consulting/index',
                 'article' => 'admin/article/index',
@@ -119,6 +120,9 @@ return [
         'main' => [
             'class' => MainModule::class,
             'layout' => '@frontend/modules/main/views/layouts/main'
+        ],
+        'lending' => [
+            'class' => LendingModule::class,
         ],
         'admin' => [
             'class' => AdminModule::class,

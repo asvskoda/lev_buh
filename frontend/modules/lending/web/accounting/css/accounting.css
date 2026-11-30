@@ -1084,7 +1084,7 @@ p { color: var(--text); }
 }
 .reviews-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     margin-bottom: 32px;
 }
@@ -1351,6 +1351,20 @@ p { color: var(--text); }
 .form-card .btn {
     width: 100%;
     margin-top: 6px;
+}
+/* Подвоєні класи перекривають disabled-стилі Bootstrap */
+.form-card .btn.btn-sent,
+.form-card .btn.btn-sent:hover,
+.form-card .btn.btn-sent:focus {
+    background: var(--green);
+    border-color: transparent;
+    color: #fff;
+    opacity: 1;
+    box-shadow: none;
+    transform: none;
+    cursor: default;
+    white-space: normal;
+    line-height: 1.35;
 }
 .form-note {
     font-size: 0.78rem;

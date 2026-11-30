@@ -1,8 +1,8 @@
 <?php
 
+use yii\helpers\Html;
 use yii\helpers\Url;
-use yii\web\View;
-use frontend\modules\main\assets\LendingAsset;
+use frontend\modules\lending\assets\AccountingAsset;
 
 $this->title = 'Бухгалтерська агенція ЛЕВ — супровід ФОП і ТОВ без хаосу і штрафів';
 $this->registerMetaTag([
@@ -22,42 +22,42 @@ $this->registerMetaTag(['property' => 'og:site_name', 'content' => 'Бухгал
 $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary_large_image']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => 'Бухгалтерська агенція ЛЕВ']);
 $this->registerMetaTag(['name' => 'twitter:description', 'content' => 'Повний бухгалтерський супровід для ФОП і ТОВ. 16+ років досвіду.']);
-$this->registerJs(
-    json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'AccountingService',
-        'name' => 'Бухгалтерська агенція ЛЕВ',
-        'description' => 'Бухгалтерський, податковий і кадровий супровід для ФОП та ТОВ в Україні',
-        'url' => Url::canonical(),
-        'telephone' => '+380986073304',
-        'email' => 'lev.buh.agency@gmail.com',
-        'address' => [
-            '@type' => 'PostalAddress',
-            'addressLocality' => 'смт Пісочин',
-            'addressRegion' => 'Харківська область',
-            'streetAddress' => 'вул. Дачна 39',
-            'addressCountry' => 'UA',
-        ],
-        'openingHoursSpecification' => [
-            '@type' => 'OpeningHoursSpecification',
-            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            'opens' => '09:00',
-            'closes' => '18:00',
-        ],
-        'priceRange' => '₴₴',
-        'aggregateRating' => [
-            '@type' => 'AggregateRating',
-            'ratingValue' => '5.0',
-            'reviewCount' => '13',
-        ],
-    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-    View::POS_HEAD,
-    'schema-org-accounting-service',
-    ['type' => 'application/ld+json']
-);
+$schema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'AccountingService',
+    'name' => 'Бухгалтерська агенція ЛЕВ',
+    'description' => 'Бухгалтерський, податковий і кадровий супровід для ФОП та ТОВ в Україні',
+    'url' => Url::canonical(),
+    'telephone' => '+380986073304',
+    'email' => 'lev.buh.agency@gmail.com',
+    'address' => [
+        '@type' => 'PostalAddress',
+        'addressLocality' => 'смт Пісочин',
+        'addressRegion' => 'Харківська область',
+        'streetAddress' => 'вул. Дачна 39',
+        'addressCountry' => 'UA',
+    ],
+    'openingHoursSpecification' => [
+        '@type' => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        'opens' => '09:00',
+        'closes' => '18:00',
+    ],
+    'priceRange' => '₴₴',
+    'aggregateRating' => [
+        '@type' => 'AggregateRating',
+        'ratingValue' => '5.0',
+        'reviewCount' => '28',
+    ],
+];
 
-$lendingAsset = LendingAsset::register($this);
+$accountingAsset = AccountingAsset::register($this);
 ?>
+<?= Html::script(
+    json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    ['type' => 'application/ld+json']
+) ?>
+
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PVJFG8MR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -67,7 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="nav nav-site" aria-label="Головна навігація">
     <div class="container nav-wrap">
         <a href="/" class="nav-logo nav-logo-site" aria-label="ЛЕВ — на головну">
-            <img class="nav-logo-img" src="<?= $lendingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
             <span class="nav-logo-text">
                 <strong>ЛЕВ</strong>
                 <span>Бухгалтерська агенція</span>
@@ -77,7 +77,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul class="nav-menu">
             <li><a href="/">Головна</a></li>
             <li><a href="#services">Послуги</a></li>
-            <li><a href="#calculator">Калькулятор</a></li>
             <li><a href="#process">Процес</a></li>
             <li><a href="#contact">Контакти</a></li>
         </ul>
@@ -87,7 +86,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span class="nav-phone-num">+38 (098) 607-33-04</span>
                 <span class="nav-phone-hours">Пн-Пт 9:00-18:00</span>
             </a>
-            <a href="#contact" class="btn btn-primary nav-cta">Безкоштовна консультація</a>
+            <a href="#contact" class="btn btn-primary nav-cta">Запись на консультацию</a>
             <button class="burger" id="burgerBtn" aria-label="Відкрити меню" aria-controls="mobileMenu">
                 <span></span><span></span><span></span>
             </button>
@@ -99,7 +98,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-head">
         <a href="/" class="nav-logo nav-logo-site" onclick="closeMobile()" aria-label="ЛЕВ — на головну">
-            <img class="nav-logo-img" src="<?= $lendingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
             <span class="nav-logo-text">
                 <strong>ЛЕВ</strong>
                 <span>Бухгалтерська агенція</span>
@@ -109,7 +108,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <ul class="mobile-list">
         <li><a href="#services" onclick="closeMobile()">Послуги</a></li>
-        <li><a href="#calculator" onclick="closeMobile()">Калькулятор</a></li>
         <li><a href="#process" onclick="closeMobile()">Процес</a></li>
         <li><a href="#audience" onclick="closeMobile()">Для кого</a></li>
         <li><a href="#guarantees" onclick="closeMobile()">Гарантії</a></li>
@@ -118,7 +116,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
     <div class="mobile-actions">
         <a href="tel:+380986073304" class="btn btn-ghost btn-block" onclick="closeMobile()">📞 +38 (098) 607-33-04</a>
-        <a href="#contact" class="btn btn-primary btn-block" onclick="closeMobile()">Безкоштовна консультація</a>
+        <a href="#contact" class="btn btn-primary btn-block" onclick="closeMobile()">Запись на консультацию</a>
     </div>
 </div>
 
@@ -134,8 +132,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <strong>Наш супровід — Ваш спокій.</strong>
             </p>
             <div class="hero-ctas reveal">
-                <a href="#contact" class="btn btn-primary btn-lg">Безкоштовна консультація 30 хв</a>
-                <a href="#calculator" class="btn btn-ghost btn-lg">Розрахувати вартість</a>
+                <a href="#contact" class="btn btn-primary btn-lg">Запись на консультацию</a>
             </div>
             <div class="hero-trust reveal">
                 <div class="hero-trust-item">
@@ -144,7 +141,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </div>
                 <div class="hero-trust-item">
                     <strong>5.0 ★</strong>
-                    <span>Google (13 відгуків)</span>
+                    <span>Google (28 відгуків)</span>
                 </div>
                 <div class="hero-trust-item">
                     <strong>ФОП / ТОВ</strong>
@@ -253,7 +250,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li>Відновлення обліку з нуля</li>
                     <li>Управлінська звітність</li>
                 </ul>
-                <a href="#calculator" class="service-link">Розрахувати вартість →</a>
             </article>
 
             <article class="service-card service-card-featured reveal">
@@ -270,7 +266,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li>Податкова оптимізація</li>
                     <li>Супровід перевірок ДПС</li>
                 </ul>
-                <a href="#calculator" class="service-link">Розрахувати вартість →</a>
             </article>
 
             <article class="service-card reveal">
@@ -286,7 +281,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li>Звітність по персоналу</li>
                     <li>Військовий облік</li>
                 </ul>
-                <a href="#calculator" class="service-link">Розрахувати вартість →</a>
             </article>
 
             <article class="service-card reveal">
@@ -302,92 +296,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li>Підключення ПРРО</li>
                     <li>Зміна системи оподаткування</li>
                 </ul>
-                <a href="#calculator" class="service-link">Розрахувати вартість →</a>
             </article>
         </div>
     </div>
 </section>
 
-<!-- ─────────────── 6. CALCULATOR ─────────────── -->
-<section class="calc-section" id="calculator">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="eyebrow">🧮 Калькулятор вартості</span>
-            <h2>Дізнайтеся орієнтовну вартість за 30 секунд</h2>
-            <p>Дайте відповіді на 5 коротких питань — і побачите рекомендований пакет із ціною. Точну вартість назвемо на безкоштовній консультації.</p>
-        </div>
-
-        <div class="calc-wrap reveal">
-            <div class="calc-form">
-                <div class="calc-q">
-                    <h3><span class="calc-num">1</span> Тип бізнесу</h3>
-                    <div class="calc-options calc-options-2">
-                        <label class="calc-opt"><input type="radio" name="business" value="fop" checked><span>ФОП</span></label>
-                        <label class="calc-opt"><input type="radio" name="business" value="too"><span>ТОВ</span></label>
-                    </div>
-                </div>
-
-                <div class="calc-q">
-                    <h3><span class="calc-num">2</span> Система оподаткування</h3>
-                    <div class="calc-options calc-options-2">
-                        <label class="calc-opt"><input type="radio" name="tax" value="single" checked><span>Єдиний податок</span></label>
-                        <label class="calc-opt"><input type="radio" name="tax" value="vat"><span>Загальна / з ПДВ</span></label>
-                    </div>
-                </div>
-
-                <div class="calc-q">
-                    <h3><span class="calc-num">3</span> Кількість операцій на місяць</h3>
-                    <div class="calc-options calc-options-3">
-                        <label class="calc-opt"><input type="radio" name="ops" value="10" checked><span>до 10</span></label>
-                        <label class="calc-opt"><input type="radio" name="ops" value="30"><span>до 30</span></label>
-                        <label class="calc-opt"><input type="radio" name="ops" value="more"><span>більше 30</span></label>
-                    </div>
-                </div>
-
-                <div class="calc-q">
-                    <h3><span class="calc-num">4</span> Кількість співробітників</h3>
-                    <div class="calc-options calc-options-4">
-                        <label class="calc-opt"><input type="radio" name="emp" value="0" checked><span>немає</span></label>
-                        <label class="calc-opt"><input type="radio" name="emp" value="2"><span>1-2</span></label>
-                        <label class="calc-opt"><input type="radio" name="emp" value="5"><span>3-5</span></label>
-                        <label class="calc-opt"><input type="radio" name="emp" value="10"><span>6+</span></label>
-                    </div>
-                </div>
-
-                <div class="calc-q">
-                    <h3><span class="calc-num">5</span> Додатково <small>(опціонально)</small></h3>
-                    <div class="calc-options calc-checks">
-                        <label class="calc-opt calc-check"><input type="checkbox" name="hr"><span>Кадровий облік</span></label>
-                        <label class="calc-opt calc-check"><input type="checkbox" name="prro"><span>Підключення ПРРО</span></label>
-                        <label class="calc-opt calc-check"><input type="checkbox" name="military"><span>Військовий облік</span></label>
-                        <label class="calc-opt calc-check"><input type="checkbox" name="land"><span>Податок на землю</span></label>
-                    </div>
-                </div>
-            </div>
-
-            <aside class="calc-result" aria-live="polite">
-                <span class="calc-result-badge">Рекомендовано вам</span>
-                <h3 id="calcPackageName">Пакет Мінімальний</h3>
-                <p class="calc-result-desc" id="calcPackageDesc">Для невеликого ФОП на старті</p>
-
-                <div class="calc-price">
-                    <span id="calcPrice">5 000</span><span class="calc-price-unit">грн</span>
-                </div>
-                <div class="calc-price-from">на місяць, від</div>
-
-                <ul class="calc-includes" id="calcIncludes">
-                    <li>Ведення обліку до 10 операцій/міс</li>
-                    <li>Усі звіти у податкову</li>
-                    <li>Кадровий облік до 2 співробітників</li>
-                    <li>Консультації в робочий час</li>
-                </ul>
-
-                <button type="button" class="btn btn-primary" id="calcCta">Отримати точний розрахунок</button>
-                <p class="calc-note">* Орієнтовна ціна. Точну вартість назвемо після безкоштовної консультації.</p>
-            </aside>
-        </div>
-    </div>
-</section>
+<?php
+// ─── 6. CALCULATOR: тут підключається калькулятор (зараз вимкнений) ───
+// echo $this->render('_calculator');
+?>
 
 <!-- ─────────────── 7. PROCESS ─────────────── -->
 <section class="process" id="process">
@@ -422,7 +339,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="process-cta reveal">
             <p>Наша задача — створити систему, в якій бізнес працює стабільно і ви не повертаєтесь до тих самих проблем.</p>
-            <a href="#contact" class="btn btn-primary">Почати з безкоштовної консультації</a>
+            <a href="#contact" class="btn btn-primary">Почати з консультації</a>
         </div>
     </div>
 </section>
@@ -569,42 +486,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="reviews-grid">
             <article class="review-card reveal">
                 <div class="review-head">
-                    <div class="review-avatar review-avatar-1">ОК</div>
+                    <div class="review-avatar review-avatar-1">А</div>
                     <div class="review-meta">
-                        <strong>Олена К.</strong>
-                        <span>ТОВ, оптова торгівля</span>
+                        <strong>Анна Антикова</strong>
+                        <span>Відгук на Google Maps</span>
                     </div>
                 </div>
                 <div class="review-stars" aria-label="5 із 5">★★★★★</div>
-                <p>Прийшли до ЛЕВ після того, як попередній бухгалтер залишив повний хаос у звітності. За місяць команда відновила облік, розблокувала ПДВ-накладні і взяла нас на постійний супровід. Спимо спокійно вже другий рік.</p>
+                <p>Бухгалтерська агенція "ЛЕВ" супроводжує нашу компанію по бухгалтерському і податковому обліку (ТОВ). Вони дійсно спеціалісти: все що має бути зроблено - робиться заздалегідь, домовленості витримуються і якщо потрібна консультація по нестандартному питанню - розбираються в темі і дають обґрунтовану відповідь або варіанти (якщо вони є). Я дуже вдячна за професіоналізм і надійність.</p>
             </article>
 
             <article class="review-card reveal">
                 <div class="review-head">
-                    <div class="review-avatar review-avatar-2">МШ</div>
+                    <div class="review-avatar review-avatar-2">Т</div>
                     <div class="review-meta">
-                        <strong>Марія Ш.</strong>
-                        <span>ФОП, послуги</span>
+                        <strong>Татьяна Косенко</strong>
+                        <span>Відгук на Google Maps</span>
                     </div>
                 </div>
                 <div class="review-stars" aria-label="5 із 5">★★★★★</div>
-                <p>Як ФОП на ЄП я раніше витрачала купу часу на самостійне ведення обліку. З ЛЕВ — забула про це. Усі звіти подаються вчасно, питання вирішуються у Telegram за 10 хвилин. Раджу.</p>
+                <p>Працюємо з бухгалтерською агенцією «ЛЕВ» у Харкові і дуже цінуємо їх підхід. Допомогли навести порядок у бухгалтерії, структурувати документообіг та взяти під контроль податкові процеси, зокрема ПДВ. В роботі відчувається системність і відповідальність — всі процеси зрозумілі та передбачувані. Рекомендуємо як надійні бухгалтерські послуги для бізнесу.</p>
             </article>
 
             <article class="review-card reveal">
                 <div class="review-head">
-                    <div class="review-avatar review-avatar-3">АП</div>
+                    <div class="review-avatar review-avatar-3">Y</div>
                     <div class="review-meta">
-                        <strong>Андрій П.</strong>
-                        <span>Стартап, IT</span>
+                        <strong>YevgDay</strong>
+                        <span>Відгук на Google Maps</span>
                     </div>
                 </div>
                 <div class="review-stars" aria-label="5 із 5">★★★★★</div>
-                <p>Запустили стартап і не знали, з чого почати з бухгалтерією. ЛЕВ допоміг відкрити ФОП, налаштувати ПРРО, пояснив усе по податках. Працюємо вже рік — нуль зауважень від податкової.</p>
+                <p>Я дуже вдячний фірмі «Лев» за допомогу в наданні бухгалтерських послуг та професійну консультацію. Усе було зроблено професійно, зрозуміло та доступно. Окрема подяка за уважне ставлення та допомогу. Залишився дуже задоволений. Рекомендую!</p>
+            </article>
+
+            <article class="review-card reveal">
+                <div class="review-head">
+                    <div class="review-avatar review-avatar-1">Р</div>
+                    <div class="review-meta">
+                        <strong>Руслана Чедлеева</strong>
+                        <span>Відгук на Google Maps</span>
+                    </div>
+                </div>
+                <div class="review-stars" aria-label="5 із 5">★★★★★</div>
+                <p>Велике дякую за швидку реакцію і поміч. Як підприємцю, мені важливо було швидко закрити питання, щоб не думати про це і ви як раз ті, які пояснили все доступно , зрозуміло і чітко. Мої нерви спокійні .</p>
             </article>
         </div>
 
-        <p class="reviews-note reveal">📍 5.0 ★ на Google Maps (13 відгуків) — <a href="https://www.google.com/maps/search/?api=1&query=%D0%91%D1%83%D1%85%D0%B3%D0%B0%D0%BB%D1%82%D0%B5%D1%80%D1%81%D1%8C%D0%BA%D0%B0+%D0%B0%D0%B3%D0%B5%D0%BD%D1%86%D1%96%D1%8F+%D0%9B%D0%95%D0%92" target="_blank" rel="noopener">читати всі</a></p>
+        <p class="reviews-note reveal">📍 5.0 ★ на Google Maps (28 відгуків) — <a href="https://www.google.com/maps/place/data=!4m4!3m3!1s0x41279fa6b9d47351:0x2fb47a934820d0d8!9m1!1b1" target="_blank" rel="noopener">читати всі</a></p>
     </div>
 </section>
 
@@ -621,7 +550,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <summary>Скільки коштує бухгалтерський супровід для невеликого ФОП?</summary>
                 <div class="faq-answer">
                     Стартова ціна — <strong>від 5 000 грн/міс</strong> для ФОП на єдиному податку з обсягом до 10 операцій на місяць. Ціна залежить від системи оподаткування, обсягу операцій і кількості співробітників.
-                    Орієнтовну вартість можна побачити в <a href="#calculator">калькуляторі</a>, точну — назвемо на безкоштовній консультації.
+                    Точну вартість назвемо на безкоштовній консультації.
                 </div>
             </details>
 
@@ -680,9 +609,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cta-section" id="contact">
     <div class="container cta-wrap">
         <div class="cta-left">
-            <span class="eyebrow">Перший крок — безкоштовний</span>
-            <h2>Залиште заявку — і ми зателефонуємо протягом 30 хвилин</h2>
-            <p>На <strong>безкоштовній консультації</strong> ви отримаєте:</p>
+
+            <h2>Залиште заявку — і ми зателефонуємо Вам</h2>
+            <p>На <strong>консультації</strong> ви отримаєте:</p>
             <ul class="cta-bullets">
                 <li>Експрес-аналіз поточного стану обліку</li>
                 <li>Підбір оптимального пакету і системи оподаткування</li>
@@ -700,7 +629,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <form class="form-card" id="form" novalidate>
-            <h3>Безкоштовна консультація</h3>
+            <h3>Запис на консультацію</h3>
 
             <input type="text" name="website" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -749,7 +678,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="footer-grid">
             <div class="footer-brand">
                 <div class="footer-brand-logo">
-                    <img src="<?= $lendingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+                    <img src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
                     <strong>Бухгалтерська агенція "ЛЕВ"</strong>
                 </div>
                 <p class="footer-tagline">Наш супровід - Ваш спокій</p>

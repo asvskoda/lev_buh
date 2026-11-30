@@ -1,6 +1,28 @@
 (function() {
     'use strict';
 
+    // ─── Ціни калькулятора, грн/міс ────────────────────────
+    const BASE_PRICE = {
+        min: 5000,
+        std: 10000,
+        max: 15000
+    };
+    const VAT_SURCHARGE = {
+        min: 2000,
+        std: 3000,
+        max: 5000
+    };
+    const TOO_SURCHARGE            = 1500; // ТОВ у мінімальному пакеті
+    const HR_FIRST_EMPLOYEE_PRICE  = 800;
+    const HR_NEXT_EMPLOYEE_PRICE   = 400;
+    const PRRO_PRICE               = 300;
+    const MILITARY_PRICE           = 500;
+    const LAND_TAX_PRICE           = 700;
+    const PRICE_ROUND_STEP         = 100;
+
+    // ─── Форма заявки ──────────────────────────────────────
+    const SUCCESS_LOCK_MS          = 60000; // блокування кнопки після успішної заявки
+
     // ─── 1. Mobile menu ────────────────────────────────────
     // КРИТИЧНО: function declaration перед listener'ами (hoisting),
     // інакше ReferenceError зупинить весь JS і `.reveal` ніколи не покаже контент.
@@ -70,7 +92,7 @@
     const PACKAGES = {
         min: {
             name: 'Пакет Мінімальний',
-            base: 5000,
+            base: BASE_PRICE.min,
             desc: 'Для невеликого ФОП на старті',
             includes: [
                 'Ведення обліку до 10 операцій/міс',
@@ -81,7 +103,7 @@
         },
         std: {
             name: 'Пакет Стандарт',
-            base: 10000,
+            base: BASE_PRICE.std,
             desc: 'Для бізнесу, що активно розвивається',
             includes: [
                 'Ведення обліку до 30 операцій/міс',
@@ -92,7 +114,7 @@
         },
         max: {
             name: 'Пакет Максимальний',
-            base: 15000,
+            base: BASE_PRICE.max,
             desc: 'Для бізнесу з активним документообігом',
             includes: [
                 'Повний бухгалтерський облік',
@@ -103,7 +125,12 @@
         }
     };
 
+    // Без блоку калькулятора на сторінці розрахунок не виконується
+    const hasCalculator = document.getElementById('calculator') !== null;
+
     function updateCalc() {
+        if (!hasCalculator) return;
+
         const business = document.querySelector('input[name="business"]:checked')?.value || 'fop';
         const tax      = document.querySelector('input[name="tax"]:checked')?.value || 'single';
         const ops      = document.querySelector('input[name="ops"]:checked')?.value || '10';
@@ -123,19 +150,15 @@
         let price = pkg.base;
 
         // Модифікатори
-        if (tax === 'vat') {
-            if      (pkgKey === 'min') price += 2000;
-            else if (pkgKey === 'std') price += 3000;
-            else                       price += 5000;
-        }
-        if (business === 'too' && pkgKey === 'min') price += 1500;
-        if (hr && emp > 0)  price += 800 + (emp - 1) * 400;
-        if (prro)           price += 300;
-        if (military)       price += 500;
-        if (land)           price += 700;
+        if (tax === 'vat') price += VAT_SURCHARGE[pkgKey];
+        if (business === 'too' && pkgKey === 'min') price += TOO_SURCHARGE;
+        if (hr && emp > 0)  price += HR_FIRST_EMPLOYEE_PRICE + (emp - 1) * HR_NEXT_EMPLOYEE_PRICE;
+        if (prro)           price += PRRO_PRICE;
+        if (military)       price += MILITARY_PRICE;
+        if (land)           price += LAND_TAX_PRICE;
 
-        // Округлення до 100 вгору
-        price = Math.ceil(price / 100) * 100;
+        // Округлення вгору
+        price = Math.ceil(price / PRICE_ROUND_STEP) * PRICE_ROUND_STEP;
 
         // Оновлення UI
         document.getElementById('calcPackageName').textContent = pkg.name;
@@ -207,7 +230,7 @@
         formStatus.className   = 'form-status';
 
         try {
-            const resp = await fetch('/lending/create-consulting', {
+            const resp = await fetch('/accounting/create-consulting', {
                 method:  'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body:    JSON.stringify(data)
@@ -223,10 +246,14 @@
                 });
                 form.reset();
                 updateCalc();
-                formStatus.textContent = 'Дякуємо. Заявку прийнято, ми скоро зателефонуємо.';
-                formStatus.className = 'form-status form-status-ok';
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Залишити заявку';
+                // Кнопка лишається заблокованою, щоб заявку не надіслали повторно
+                submitBtn.textContent = 'Дякуємо. Заявку прийнято, ми скоро зателефонуємо.';
+                submitBtn.classList.add('btn-sent');
+                setTimeout(() => {
+                    submitBtn.classList.remove('btn-sent');
+                    submitBtn.disabled    = false;
+                    submitBtn.textContent = 'Залишити заявку';
+                }, SUCCESS_LOCK_MS);
             } else {
                 throw new Error(result.message || 'Помилка');
             }
