@@ -51,7 +51,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'подача щорічної звітності') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>700 грн</p>
+                <p class='cost'>1100 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет стандарт') ?></h3>
@@ -62,7 +62,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'підготовка та щоквартальна здача 4ДФ') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>1200-1500 грн</p>
+                <p class='cost'>1700-2300 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_1') ?></h3>
@@ -74,7 +74,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', '1 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>2300-2500 грн</p>
+                <p class='cost'>2600-3200 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_2') ?></h3>
@@ -86,7 +86,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', '2-4 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>2500-3000 грн</p>
+                <p class='cost'>3200-4400 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_3') ?></h3>
@@ -98,7 +98,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', '5-8 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>3100-3900 грн</p>
+                <p class='cost'>4400-5600 грн</p>
             </article>
             <h3><?= Yii::t('app_price','Ціну вказано за місяць') ?>* </h3>
         </section>
@@ -114,7 +114,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'підготовка та щоквартальна подача звітності') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>1500-1900 грн</p>
+                <p class='cost'>1600-2100 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_1') ?></h3>
@@ -126,7 +126,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', '1 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>2300-2800 грн</p>
+                <p class='cost'>2900-3500 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_2') ?></h3>
@@ -137,7 +137,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', '2-4 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>2800-3200 грн</p>
+                <p class='cost'>3600-4800 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний_3') ?></h3>
@@ -148,7 +148,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'від 5 найманий працівник (первинні документи, податки та звітність)') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'консультування') ?></li>
                 </ul>
-                <p class='cost'>3200-3500 грн</p>
+                <p class='cost'>5000-7000 грн</p>
             </article>
             <h3><?= Yii::t('app_price','Ціну вказано за місяць') ?>* </h3>
         </section>
@@ -162,7 +162,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 20 операцій на місяць') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 2 співробітників') ?></li>
                 </ul>
-                <p class='cost'><?= Yii::t('app_price', 'від') ?> 3500 грн</p>
+                <p class='cost'><?= Yii::t('app_price', 'від') ?> 7000 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний') ?></h3>
@@ -188,7 +188,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 10 операцій на місяць') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 2 співробітників') ?></li>
                 </ul>
-                <p class='cost'><?= Yii::t('app_price', 'від') ?> 5000 грн</p>
+                <p class='cost'><?= Yii::t('app_price', 'від') ?> 9000 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет стандарт') ?></h3>
@@ -196,7 +196,7 @@ $this->params['breadcrumbs'][] = 'Price';
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 30 операцій на міцсяць') ?></li>
                     <li><i class='fa-solid fa-check'></i><?= Yii::t('app_price', 'до 5 співробітників') ?></li>
                 </ul>
-                <p class='cost'><?= Yii::t('app_price', 'від') ?>  10000 грн</p>
+                <p class='cost'><?= Yii::t('app_price', 'від') ?> 15000 грн</p>
             </article>
             <article class='price-item'>
                 <h3 class='price-item__name'><?= Yii::t('app_price', 'Пакет максимальний') ?></h3>
@@ -219,31 +219,31 @@ $this->params['breadcrumbs'][] = 'Price';
             <div class='others'>
                 <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Відкриття ФОП') ?></h3>
-                    <p class='cost'>2500грн</p>
+                    <p class='cost'>3000грн</p>
                 </article>
                 <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Закриття ФОП') ?></h3>
-                    <p class='cost'>2300грн</p>
+                    <p class='cost'>2500грн</p>
                 </article>
                 <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Підключення ПРРО') ?></h3>
-                    <p class='cost'>2400 грн</p>
+                    <p class='cost'>2500 грн</p>
                 </article>
                 <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Здача річної звітності ФОП на єдиному податку 1 група') ?></h3>
-                    <p class='cost'>1700 грн</p>
-                </article>
-                <article class='price-item'>
-                    <h3 class='price-item__name'><?= Yii::t('app_price', 'Здача річної звітності ФОП на єдиному податку 2 група') ?></h3>
                     <p class='cost'>2000 грн</p>
                 </article>
                 <article class='price-item'>
+                    <h3 class='price-item__name'><?= Yii::t('app_price', 'Здача річної звітності ФОП на єдиному податку 2 група') ?></h3>
+                    <p class='cost'>2400 грн</p>
+                </article>
+                <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Здача квартальної звітності ФОП 3 група') ?></h3>
-                    <p class='cost'>1500 грн</p>
+                    <p class='cost'>2000 грн</p>
                 </article>
                 <article class='price-item'>
                     <h3 class='price-item__name'><?= Yii::t('app_price', 'Кадровий облік') ?></h3>
-                    <p class='cost'><?= Yii::t('app_price', '800 грн за 1 працівник + 400 грн за кожного наступного') ?></p>
+                    <p class='cost'><?= Yii::t('app_price', '600 грн за першого працівника + 400 грн за кожного наступного') ?></p>
                 </article>
             </div>
         </section>

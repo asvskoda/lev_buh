@@ -42,7 +42,7 @@ class ContactForm extends Model
     {
         return [
             [
-                ['name', 'email', 'question','phone'],
+                ['name', 'question','phone'],
                 RequiredValidator::class,
                 'message' => Yii::t('app', 'Не може бути пустим')
             ],
@@ -77,6 +77,7 @@ class ContactForm extends Model
     {
         return [
             'name' => Yii::t('app', 'Ім\'я'),
+            'email' => Yii::t('app', 'Email (необов\'язково)'),
             'phone' => Yii::t('app', 'Номер телефону'),
             'question' => Yii::t('app', 'Коротке питання'),
         ];

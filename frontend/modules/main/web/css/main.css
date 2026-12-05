@@ -5,7 +5,7 @@
 
 
 #main-fon {
-    background-image: url('../images/main/first.webp');
+    background-image: url('../images/main/banner-team-office.webp');
     min-height: 700px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -14,6 +14,10 @@
     border-bottom-right-radius: 100px;
     padding: 4% 0 7% 10%;
     font-size: 66px;
+}
+
+.main-fon__photo {
+    display: none;
 }
 
 .lev-font-color {
@@ -66,10 +70,173 @@
     overflow: hidden;
 }
 
+/* Модальное окно записи на консультацию */
+.consulting-modal .modal-dialog {
+    max-width: 480px;
+    width: auto;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.consulting-modal .modal-content {
+    border: none;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.consulting-modal__header {
+    position: relative;
+    padding: 28px 56px 24px 32px;
+    background: #004b22;
+    color: #fff;
+}
+
+.consulting-modal__title {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.consulting-modal__subtitle {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    opacity: 0.85;
+}
+
+.consulting-modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 26px;
+    line-height: 36px;
+    transition: background 0.2s ease;
+}
+
+.consulting-modal__close:hover,
+.consulting-modal__close:focus {
+    background: rgba(255, 255, 255, 0.3);
+    outline: none;
+}
+
+.consulting-modal__body {
+    padding: 24px 32px 28px;
+}
+
+.consulting-modal .control-label {
+    margin-bottom: 6px;
+    color: #174b23;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.consulting-modal .form-group {
+    margin-bottom: 16px;
+}
+
+.consulting-modal .form-control {
+    height: 48px;
+    padding: 10px 16px;
+    border: 1px solid #cfdcd5;
+    border-radius: 12px;
+    background: #f6f9f7;
+    box-shadow: none;
+    color: #174b23;
+    font-size: 16px;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.consulting-modal textarea.form-control {
+    height: auto;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.consulting-modal .form-control::placeholder {
+    color: #9bb0a5;
+}
+
+.consulting-modal .form-control:focus {
+    border-color: #468966;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(70, 137, 102, 0.15);
+}
+
+.consulting-modal .has-error .form-control {
+    border-color: #d9534f;
+    background: #fff;
+}
+
+.consulting-modal .help-block {
+    margin: 6px 0 0;
+    font-size: 14px;
+}
+
+.consulting-modal__submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #468966;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.consulting-modal__submit:hover,
+.consulting-modal__submit:focus {
+    background: #174b23;
+    color: #fff;
+}
+
+.consulting-modal__submit[disabled] {
+    opacity: 0.7;
+}
+
+.consulting-modal .consulting-submit-button {
+    margin: 24px 0 0;
+}
+
+.consulting-modal__phone {
+    margin-top: 16px;
+    text-align: center;
+    color: #6b7f74;
+    font-size: 15px;
+}
+
+.consulting-modal__phone a {
+    color: #468966;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .about_us {
     margin-top: -30px;
     display: flex;
     flex-direction: column;
+    flex: 0 0 100%;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.about_us p {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 16px;
+    text-align: left;
+}
+
+.about_us strong {
+    color: #174b23;
 }
 
 .content-block {
@@ -204,22 +371,42 @@
     }
 
     #main-fon {
-        min-height: 7em;
-        background-position: center;
-        padding: 30px;
+        min-height: 0;
+        background-image: none;
+        background-color: #004b22;
+        padding: 0;
         text-align: left;
-        border-bottom-left-radius: 50px;
-        border-bottom-right-radius: 50px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        overflow: hidden;
+    }
+
+    #main-fon > .container {
+        padding: 28px 24px 30px;
     }
 
     .title-main {
-        font-size: 50%;
-        padding: 6% 0 0 5%;
+        font-size: 30px;
+        line-height: 1.2;
+        padding: 0;
     }
 
     .title-children {
-        font-size: 40%;
-        padding: 6% 0 0 5%;
+        font-family: inherit;
+        font-size: 19px;
+        line-height: 1.4;
+        padding: 12px 0 0;
+    }
+
+    .consultation-appointment {
+        margin: 22px 0 0;
+    }
+
+    .main-fon__photo {
+        display: block;
+        height: 65vw;
+        max-height: 420px;
+        background: url('../images/main/banner-team-office-mobile.webp') center / cover no-repeat;
     }
 
     .content-block__bg {
@@ -243,6 +430,14 @@
         text-align: justify;
         text-indent: 25px;
         font-size: 16px;
+    }
+
+    .about_us {
+        font-size: 17px;
+    }
+
+    .about_us p {
+        margin-bottom: 12px;
     }
 
     .modal-button-consulting {

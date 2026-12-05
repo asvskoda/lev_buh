@@ -69,7 +69,7 @@ $myAssetBundle = AppAsset::register($this);
         </div>
         <div class="contact-column">
             <h3><?= Yii::t('app', 'Адреса') ?>:</h3>
-            <p><?= Yii::t('app', 'Харківська обл., смт Пісочин (с.Надточії), вул.Дачна 39') ?></p>
+            <p><?= Yii::t('app', 'Харківська обл., смт Пісочин (с. Надточії), вул. Дачна, 39') ?></p>
             <iframe src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1283.0783815596037!2d36.07347663829013!3d49.97091863501656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41279fa6b9d47351%3A0x2fb47a934820d0d8!2z0JHRg9GF0LPQsNC70YLQtdGA0YHRjNC60LAg0LDQs9C10L3RhtGW0Y8gItCb0JXQkiI!5e0!3m2!1sru!2sua!4v1709484849995!5m2!1sru!2sua' width='600' height='350' style='border:0;' allowfullscreen='' loading='lazy' referrerpolicy='no-referrer-when-downgrade'>
             </iframe>
         </div>

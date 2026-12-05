@@ -38,7 +38,7 @@ final class ConsultingRequest extends ActiveRecord
     {
         return [
             [
-                ['name', 'email', 'question','phone'],
+                ['name', 'question','phone'],
                 RequiredValidator::class,
                 'message' => Yii::t('app', 'Не може бути пустим')
             ],

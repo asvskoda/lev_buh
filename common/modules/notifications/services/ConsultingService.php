@@ -118,7 +118,7 @@ final class ConsultingService
     {
         $consultingRequest = new ConsultingRequest();
         $consultingRequest->name     = HtmlPurifier::process($form->name);
-        $consultingRequest->email    = filter_var($form->email, FILTER_SANITIZE_EMAIL);
+        $consultingRequest->email    = filter_var((string)$form->email, FILTER_SANITIZE_EMAIL);
         $consultingRequest->phone    = trim(strip_tags($form->phone));
         $consultingRequest->question = HtmlPurifier::process($form->question);
         $consultingRequest->ip       = $form->ip ?? '127.0.0.1';
@@ -134,7 +134,7 @@ final class ConsultingService
     {
         $name     = trim((string)$form->name);
         $phone    = trim((string)$form->phone);
-        $email    = trim((string)$form->email);
+        $email    = trim((string)$form->email) ?: '—';
         $question = trim((string)$form->question);
         $ip       = (string)($form->ip ?? 'unknown');
 
