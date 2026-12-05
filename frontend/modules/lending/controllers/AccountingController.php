@@ -49,7 +49,7 @@ final class AccountingController extends Controller
             trim((string)($payload['service'] ?? '')),
             trim((string)($payload['package'] ?? '')),
             trim((string)($payload['message'] ?? '')),
-            'Джерело: landing',
+            'Джерело: accounting',
         ]);
 
         $form = new ContactForm();
@@ -57,6 +57,7 @@ final class AccountingController extends Controller
         $form->email = Yii::$app->params['adminEmail'] ?? 'lev.buh.agency@gmail.com';
         $form->phone = $phone;
         $form->question = implode("\n", $parts);
+        $form->formToken = (string)($payload['formToken'] ?? '');
         $form->ip = Yii::$app->request->userIP;
 
         if (!$form->validate()) {

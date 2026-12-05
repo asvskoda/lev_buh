@@ -208,6 +208,7 @@
             message:  form.message.value.trim(),
             package:  form.package.value,
             website:  form.website.value,           // honeypot
+            formToken: form.formToken.value,        // антиспам-мітка часу показу форми
             page_url: window.location.href,
             source:   'lev.1krok.link'
         };

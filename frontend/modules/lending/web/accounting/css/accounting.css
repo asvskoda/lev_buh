@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* ═══════════════════════════════════════════════════════════════
    Бухгалтерська агенція ЛЕВ
    Палітра: мохово-зелений + золото на теплому кремовому
@@ -1212,6 +1213,31 @@ p { color: var(--text); }
     line-height: 1.7;
     font-size: 0.96rem;
 }
+.faq-prices {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 14px;
+    font-size: 0.94rem;
+}
+.faq-prices th,
+.faq-prices td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+.faq-prices th {
+    color: var(--text);
+    font-weight: 700;
+}
+.faq-prices th:last-child,
+.faq-prices td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+.faq-prices td:last-child {
+    color: var(--green-dark);
+    font-weight: 700;
+}
 .faq-answer a {
     color: var(--green-dark);
     font-weight: 600;
@@ -1413,6 +1439,11 @@ p { color: var(--text); }
     color: #fff;
     font-size: 1rem;
     line-height: 1.35;
+}
+.footer-values {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 8px;
 }
 .footer-tagline {
     color: #fff;

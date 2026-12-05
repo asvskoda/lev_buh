@@ -1,27 +1,28 @@
 <?php
 
+use common\modules\notifications\services\antispam\ConsultingFormToken;
 use yii\helpers\Html;
 use yii\helpers\Url;
 use frontend\modules\lending\assets\AccountingAsset;
 
-$this->title = 'Бухгалтерська агенція ЛЕВ — супровід ФОП і ТОВ без хаосу і штрафів';
+$this->title = 'Бухгалтерська агенція «ЛЕВ» — системний бухгалтерський супровід ТОВ і ФОП';
 $this->registerMetaTag([
     'name' => 'description',
-    'content' => 'Повний бухгалтерський, податковий і кадровий супровід для ФОП та ТОВ. 16+ років досвіду, ПДВ, ПРРО, кадри. Безкоштовна консультація 30 хвилин.',
+    'content' => 'Бухгалтерський, податковий і кадровий супровід ТОВ та ФОП: ведення обліку, контроль ПДВ і звітності. Харків та вся Україна. Безкоштовна зустріч-знайомство.',
 ]);
 $this->registerMetaTag([
     'name' => 'keywords',
-    'content' => 'бухгалтерські послуги, бухгалтер ФОП, бухгалтер ТОВ, супровід ПДВ, податкова звітність, кадровий облік, бухгалтерська агенція Харків, Пісочин',
+    'content' => 'бухгалтерський супровід ТОВ, головний бухгалтер на аутсорсингу, бухгалтерські послуги Харків, облік ПДВ, бухгалтер ФОП, податкова звітність, кадровий облік, бухгалтерська агенція',
 ]);
 $this->registerMetaTag(['property' => 'og:type', 'content' => 'website']);
-$this->registerMetaTag(['property' => 'og:title', 'content' => 'Бухгалтерська агенція ЛЕВ — Наш супровід, Ваш спокій']);
-$this->registerMetaTag(['property' => 'og:description', 'content' => 'Повний бухгалтерський супровід для ФОП і ТОВ. 16+ років досвіду. Безкоштовна консультація 30 хв.']);
+$this->registerMetaTag(['property' => 'og:title', 'content' => 'Бухгалтерська агенція «ЛЕВ» — наш супровід, ваш спокій']);
+$this->registerMetaTag(['property' => 'og:description', 'content' => 'Системний бухгалтерський, податковий і кадровий супровід ТОВ і ФОП. Харків та вся Україна.']);
 $this->registerMetaTag(['property' => 'og:url', 'content' => Url::canonical()]);
 $this->registerMetaTag(['property' => 'og:locale', 'content' => 'uk_UA']);
 $this->registerMetaTag(['property' => 'og:site_name', 'content' => 'Бухгалтерська агенція ЛЕВ']);
 $this->registerMetaTag(['name' => 'twitter:card', 'content' => 'summary_large_image']);
 $this->registerMetaTag(['name' => 'twitter:title', 'content' => 'Бухгалтерська агенція ЛЕВ']);
-$this->registerMetaTag(['name' => 'twitter:description', 'content' => 'Повний бухгалтерський супровід для ФОП і ТОВ. 16+ років досвіду.']);
+$this->registerMetaTag(['name' => 'twitter:description', 'content' => 'Системний бухгалтерський супровід ТОВ і ФОП.']);
 $schema = [
     '@context' => 'https://schema.org',
     '@type' => 'AccountingService',
@@ -86,7 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span class="nav-phone-num">+38 (098) 607-33-04</span>
                 <span class="nav-phone-hours">Пн-Пт 9:00-18:00</span>
             </a>
-            <a href="#contact" class="btn btn-primary nav-cta">Запись на консультацию</a>
+            <a href="#contact" class="btn btn-primary nav-cta">Обговорити співпрацю</a>
             <button class="burger" id="burgerBtn" aria-label="Відкрити меню" aria-controls="mobileMenu">
                 <span></span><span></span><span></span>
             </button>
@@ -116,7 +117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </ul>
     <div class="mobile-actions">
         <a href="tel:+380986073304" class="btn btn-ghost btn-block" onclick="closeMobile()">📞 +38 (098) 607-33-04</a>
-        <a href="#contact" class="btn btn-primary btn-block" onclick="closeMobile()">Запись на консультацию</a>
+        <a href="#contact" class="btn btn-primary btn-block" onclick="closeMobile()">Обговорити співпрацю</a>
     </div>
 </div>
 
@@ -124,32 +125,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero">
     <div class="container hero-wrap">
         <div class="hero-content">
-            <span class="hero-eyebrow reveal">Бухгалтерська агенція ЛЕВ • 16+ років досвіду</span>
-            <h1 class="hero-title reveal">Наводимо лад у бухгалтерії — щоб ви займались бізнесом, а не звітами</h1>
+            <span class="hero-eyebrow reveal">Бухгалтерська агенція «ЛЕВ» • Харків та вся Україна</span>
+            <h1 class="hero-title reveal">Системна бухгалтерія для бізнесу, якому важливі порядок і контроль</h1>
             <p class="hero-sub reveal">
-                Повний бухгалтерський, податковий і кадровий супровід для ФОП та ТОВ.
-                Без хаосу, штрафів і нескінченних термінових ситуацій.
-                <strong>Наш супровід — Ваш спокій.</strong>
+                Бухгалтерський, податковий та кадровий супровід ТОВ і ФОП. Беремо на себе ведення обліку,
+                контролюємо податки та звітність, допомагаємо своєчасно виявляти ризики.
+                <br>
+                <strong>Порядок та відповідальність — основа стабільного бізнесу</strong>
             </p>
             <div class="hero-ctas reveal">
-                <a href="#contact" class="btn btn-primary btn-lg">Запись на консультацию</a>
+                <a href="#contact" class="btn btn-primary btn-lg">Обговорити співпрацю</a>
             </div>
             <div class="hero-trust reveal">
                 <div class="hero-trust-item">
                     <strong>16+ років</strong>
-                    <span>досвіду в обліку</span>
+                    <span>Досвіду в бухгалтерському обліку</span>
                 </div>
                 <div class="hero-trust-item">
                     <strong>5.0 ★</strong>
-                    <span>Google (28 відгуків)</span>
+                    <span>Оцінка клієнтів у Google</span>
                 </div>
                 <div class="hero-trust-item">
-                    <strong>ФОП / ТОВ</strong>
-                    <span>+ облік ПДВ</span>
+                    <strong>ПДВ</strong>
+                    <span>Досвід ведення складного обліку</span>
                 </div>
                 <div class="hero-trust-item">
-                    <strong>100%</strong>
-                    <span>конфіденційно, NDA</span>
+                    <strong>Команда</strong>
+                    <span>Профільних бухгалтерів</span>
                 </div>
             </div>
         </div>
@@ -159,22 +161,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="hero-card hero-card-1">
                 <span class="hero-card-icon">📊</span>
                 <div>
-                    <strong>ПДВ зведено</strong>
-                    <span>0 помилок за квартал</span>
+                    <strong>ПДВ під контролем</strong>
+                    <span>Податкові зобов’язання та податковий кредит</span>
                 </div>
             </div>
             <div class="hero-card hero-card-2">
                 <span class="hero-card-icon">✓</span>
                 <div>
-                    <strong>Звітність здана</strong>
-                    <span>Без штрафів і нарікань</span>
+                    <strong>Звітність вчасно</strong>
+                    <span>Контроль строків подання та сплати</span>
                 </div>
             </div>
             <div class="hero-card hero-card-3">
                 <span class="hero-card-icon">🛡</span>
                 <div>
-                    <strong>Аудит пройдено</strong>
-                    <span>Усі документи в порядку</span>
+                    <strong>Порядок в обліку</strong>
+                    <span>Документи, розрахунки та податкові ризики</span>
                 </div>
             </div>
         </div>
@@ -239,22 +241,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="services-grid">
             <article class="service-card reveal">
                 <div class="service-icon" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                </div>
-                <h3>Бухгалтерський облік</h3>
-                <p>Комплексний супровід щоденного обліку.</p>
-                <ul class="service-list">
-                    <li>Ведення обліку для ФОП і ТОВ</li>
-                    <li>Підготовка фінансових звітів</li>
-                    <li>Внутрішній аудит обліку</li>
-                    <li>Відновлення обліку з нуля</li>
-                    <li>Управлінська звітність</li>
-                </ul>
-            </article>
-
-            <article class="service-card service-card-featured reveal">
-                <span class="service-badge">Найпопулярніше</span>
-                <div class="service-icon" aria-hidden="true">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
                 <h3>Податковий супровід</h3>
@@ -265,6 +251,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <li>Оцінка платника податків</li>
                     <li>Податкова оптимізація</li>
                     <li>Супровід перевірок ДПС</li>
+                </ul>
+            </article>
+
+            <article class="service-card service-card-featured reveal">
+                <span class="service-badge">Найпопулярніше</span>
+                <div class="service-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h3>Бухгалтерський облік</h3>
+                <p>Комплексний супровід щоденного обліку.</p>
+                <ul class="service-list">
+                    <li>Ведення обліку для ФОП і ТОВ</li>
+                    <li>Підготовка фінансових звітів</li>
+                    <li>Внутрішній аудит обліку</li>
+                    <li>Відновлення обліку з нуля</li>
+                    <li>Управлінська звітність</li>
                 </ul>
             </article>
 
@@ -311,35 +313,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Як ми працюємо</span>
-            <h2>Ми не просто «перевіряємо документи». Ми відновлюємо систему обліку.</h2>
+            <h2>Від знайомства з вашим бізнесом до системного бухгалтерського супроводу</h2>
         </div>
 
         <div class="process-grid">
             <div class="process-step reveal">
                 <span class="process-num">01</span>
-                <h3>Аналізуємо поточний стан</h3>
-                <p>Перевіряємо облік, ПДВ і звітність — формуємо чітке розуміння, що працює, а що ні.</p>
+                <h3>Знайомимося з бізнесом</h3>
+                <p>Вивчаємо специфіку діяльності, систему оподаткування, обсяг операцій та ваші потреби.</p>
             </div>
             <div class="process-step reveal">
                 <span class="process-num">02</span>
-                <h3>Виявляємо проблемні ділянки</h3>
-                <p>Окремо ПДВ, окремо звітність, окремо документообіг — без узагальнень.</p>
+                <h3>Оцінюємо стан обліку</h3>
+                <p>Аналізуємо поточну бухгалтерію, визначаємо можливі ризики та погоджуємо обсяг робіт.</p>
             </div>
             <div class="process-step reveal">
                 <span class="process-num">03</span>
-                <h3>Наводимо лад</h3>
-                <p>Систематизуємо документи, виправляємо логіку обліку, прибираємо «дірки».</p>
+                <h3>Організовуємо роботу</h3>
+                <p>Приймаємо справи, розподіляємо відповідальність, налагоджуємо документообіг та комунікацію.</p>
             </div>
             <div class="process-step reveal">
                 <span class="process-num">04</span>
-                <h3>Беремо на супровід</h3>
-                <p>Продовжуємо щомісячне ведення — стабільно, без пожеж і термінових ситуацій.</p>
+                <h3>Забезпечуємо супровід</h3>
+                <p>Ведемо облік, контролюємо податки та звітність, інформуємо про важливі зміни й ризики.</p>
             </div>
         </div>
 
         <div class="process-cta reveal">
-            <p>Наша задача — створити систему, в якій бізнес працює стабільно і ви не повертаєтесь до тих самих проблем.</p>
-            <a href="#contact" class="btn btn-primary">Почати з консультації</a>
+            <p>Наша мета — не просто вести вашу бухгалтерію, а побудувати систему обліку, якій ви можете довіряти.</p>
+            <a href="#contact" class="btn btn-primary">Обговорити співпрацю</a>
         </div>
     </div>
 </section>
@@ -349,41 +351,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Для кого</span>
-            <h2>Працюємо з бізнесами, для яких важливі порядок і контроль</h2>
+            <h2>Працюємо з бізнесом, для якого важливі порядок і відповідальність</h2>
         </div>
 
         <div class="audience-grid">
             <div class="audience-card reveal">
                 <div class="audience-emoji" aria-hidden="true">🏢</div>
-                <h3>Малий і середній бізнес</h3>
-                <p>ТОВ і ФОП на спрощеній або загальній системі.</p>
+                <h3>Підприємства з ПДВ</h3>
+                <p>ТОВ, яким потрібен професійний бухгалтерський і податковий супровід та контроль ПДВ.</p>
+            </div>
+            <div class="audience-card reveal">
+                <div class="audience-emoji" aria-hidden="true">🏪</div>
+                <h3>Малий бізнес без ПДВ</h3>
+                <p>Підприємства, які хочуть делегувати бухгалтерію та не утримувати власного головного бухгалтера.</p>
             </div>
             <div class="audience-card reveal">
                 <div class="audience-emoji" aria-hidden="true">💼</div>
-                <h3>Фрілансери та самозайняті</h3>
-                <p>ФОП-одинаки, IT-спеціалісти, консультанти.</p>
-            </div>
-            <div class="audience-card reveal">
-                <div class="audience-emoji" aria-hidden="true">🚀</div>
-                <h3>Стартапи та нові компанії</h3>
-                <p>Налаштовуємо облік з нуля — щоб одразу як треба.</p>
+                <h3>Фізичні особи — підприємці</h3>
+                <p>ФОП на єдиному податку, з найманими працівниками та без них.</p>
             </div>
             <div class="audience-card reveal">
                 <div class="audience-emoji" aria-hidden="true">🤝</div>
                 <h3>Неприбуткові організації</h3>
-                <p>Особливості обліку громадських і благодійних структур.</p>
+                <p>Громадські організації, облік грантових коштів, цільового фінансування та звітності.</p>
             </div>
         </div>
 
         <div class="audience-tags reveal">
-            <h4>Працюємо з усіма сферами:</h4>
+            <h4>Наші основні напрями роботи:</h4>
             <div class="tag-list">
-                <span class="tag">Торгівля</span>
-                <span class="tag">Послуги</span>
-                <span class="tag">Громадське харчування</span>
+                <span class="tag">Оптова торгівля</span>
+                <span class="tag">Сфера послуг</span>
                 <span class="tag">Виробництво</span>
-                <span class="tag">IT</span>
-                <span class="tag">Опт і роздріб</span>
+                <span class="tag">Проєктна діяльність</span>
+                <span class="tag">ІТ</span>
+                <span class="tag">Громадські організації</span>
             </div>
         </div>
     </div>
@@ -393,50 +395,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="values">
     <div class="container">
         <div class="section-head reveal">
-            <span class="eyebrow">Чому обирають ЛЕВ</span>
-            <h2>8 причин, чому з нами спокійно</h2>
+            <span class="eyebrow">Чому обирають «ЛЕВ»</span>
+            <h2>8 причин довірити бухгалтерію нашій команді</h2>
         </div>
 
         <div class="values-grid">
             <div class="value-card reveal">
                 <span class="value-emoji" aria-hidden="true">🎓</span>
-                <h3>16+ років досвіду</h3>
-                <p>Працюємо з ФОП і ТОВ усіх систем — у нас немає «несподіванок».</p>
+                <h3>16+ років професійного досвіду</h3>
+                <p>Практичний досвід ведення бухгалтерського та податкового обліку підприємств різних напрямів діяльності.</p>
             </div>
             <div class="value-card reveal">
-                <span class="value-emoji" aria-hidden="true">📋</span>
-                <h3>Широкий спектр послуг</h3>
-                <p>Бухгалтерія, податки, кадри, аудит, ПРРО — все під одним дахом.</p>
+                <span class="value-emoji" aria-hidden="true">👥</span>
+                <h3>Команда замість одного бухгалтера</h3>
+                <p>Над вашим обліком працюють спеціалісти відповідно до своїх компетенцій та розподілених обов’язків.</p>
             </div>
             <div class="value-card reveal">
-                <span class="value-emoji" aria-hidden="true">💻</span>
-                <h3>Онлайн або офлайн</h3>
-                <p>Працюємо повністю онлайн або з візитом у наш офіс у Пісочині.</p>
+                <span class="value-emoji" aria-hidden="true">📊</span>
+                <h3>Експертність у роботі з ПДВ</h3>
+                <p>Контролюємо податковий кредит, зобов’язання, реєстрацію податкових накладних та звітність.</p>
             </div>
             <div class="value-card reveal">
-                <span class="value-emoji" aria-hidden="true">🎯</span>
-                <h3>Індивідуальний підхід</h3>
-                <p>Жодних шаблонів — пакет і ціна під ваш реальний обсяг.</p>
+                <span class="value-emoji" aria-hidden="true">🗂️</span>
+                <h3>Системний підхід до обліку</h3>
+                <p>Організовуємо бухгалтерські процеси, контролюємо документи, строки та правильність обліку.</p>
             </div>
             <div class="value-card reveal">
-                <span class="value-emoji" aria-hidden="true">⚡</span>
-                <h3>Швидкість і автоматизація</h3>
-                <p>1С / BAS / клієнт-банк / хмари — мінімум рутини, максимум контролю.</p>
+                <span class="value-emoji" aria-hidden="true">🛡️</span>
+                <h3>Попередження податкових ризиків</h3>
+                <p>Допомагаємо своєчасно виявляти проблеми та знаходити рішення в межах законодавства.</p>
             </div>
             <div class="value-card reveal">
-                <span class="value-emoji" aria-hidden="true">🏭</span>
-                <h3>Досвід у різних галузях</h3>
-                <p>Торгівля, послуги, виробництво, IT, громадське харчування.</p>
+                <span class="value-emoji" aria-hidden="true">💬</span>
+                <h3>Зрозуміла комунікація</h3>
+                <p>Пояснюємо складні бухгалтерські питання простою мовою, щоб ви могли приймати обґрунтовані рішення.</p>
             </div>
             <div class="value-card reveal">
                 <span class="value-emoji" aria-hidden="true">🔒</span>
-                <h3>Безпека даних (NDA)</h3>
-                <p>NDA з першого дня. Доступ до даних — тільки тим, хто веде ваш облік.</p>
+                <h3>Конфіденційність інформації</h3>
+                <p>Дотримуємося правил роботи з комерційною таємницею та погоджуємо порядок доступу до ваших даних.</p>
             </div>
             <div class="value-card reveal">
                 <span class="value-emoji" aria-hidden="true">💰</span>
-                <h3>Чесні тарифи</h3>
-                <p>Фіксована сума за пакет, прозоро. Без «доплат» постфактум.</p>
+                <h3>Прозора вартість послуг</h3>
+                <p>Заздалегідь погоджуємо перелік робіт та їхню вартість. Додаткові послуги обговорюємо окремо.</p>
             </div>
         </div>
     </div>
@@ -447,29 +449,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">🛡 Наші гарантії</span>
-            <h2>Що ви отримуєте на старті співпраці</h2>
+            <h2>Співпраця, побудована на відповідальності та довірі</h2>
         </div>
 
         <div class="guarantees-grid">
             <div class="guarantee-card reveal">
                 <span class="guarantee-emoji" aria-hidden="true">📝</span>
-                <h3>Договір та NDA</h3>
-                <p>Офіційні відносини з першого дня — і документ про конфіденційність даних.</p>
+                <h3>Офіційний договір</h3>
+                <p>Фіксуємо перелік послуг, вартість, права, обов’язки та відповідальність сторін.</p>
             </div>
             <div class="guarantee-card reveal">
                 <span class="guarantee-emoji" aria-hidden="true">⚖️</span>
-                <h3>Відповідальність за помилки</h3>
-                <p>Штраф через нашу помилку = ми компенсуємо. Прописано у договорі.</p>
+                <h3>Відповідальність за свою роботу</h3>
+                <p>Несемо відповідальність за виконання погоджених зобов’язань відповідно до умов договору.</p>
             </div>
             <div class="guarantee-card reveal">
                 <span class="guarantee-emoji" aria-hidden="true">📅</span>
-                <h3>Звітність вчасно</h3>
-                <p>Контролюємо календар звітності — ви не пропустите жодного дедлайну.</p>
+                <h3>Контроль строків</h3>
+                <p>Контролюємо календар звітності та завчасно інформуємо про необхідність сплати податків.</p>
             </div>
             <div class="guarantee-card reveal">
                 <span class="guarantee-emoji" aria-hidden="true">📞</span>
-                <h3>Зв'язок без черг</h3>
-                <p>Телефон, Telegram, Viber, email — обираєте зручний канал, ми відповідаємо швидко.</p>
+                <h3>Постійна комунікація</h3>
+                <p>Погоджуємо зручний канал зв’язку та порядок вирішення поточних бухгалтерських питань.</p>
             </div>
         </div>
     </div>
@@ -480,7 +482,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container">
         <div class="section-head reveal">
             <span class="eyebrow">Відгуки клієнтів</span>
-            <h2>Що кажуть ті, хто вже з нами</h2>
+            <h2>Нам довіряють бухгалтерію свого бізнесу</h2>
+            <p>Найкраща оцінка нашої роботи — довіра клієнтів та довгострокова співпраця.</p>
         </div>
 
         <div class="reviews-grid">
@@ -547,58 +550,62 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="faq-list">
             <details class="faq-item reveal">
-                <summary>Скільки коштує бухгалтерський супровід для невеликого ФОП?</summary>
+                <summary>Скільки коштує бухгалтерський супровід?</summary>
                 <div class="faq-answer">
-                    Стартова ціна — <strong>від 5 000 грн/міс</strong> для ФОП на єдиному податку з обсягом до 10 операцій на місяць. Ціна залежить від системи оподаткування, обсягу операцій і кількості співробітників.
-                    Точну вартість назвемо на безкоштовній консультації.
+                    <table class="faq-prices">
+                        <thead>
+                            <tr><th>Категорія</th><th>На місяць</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Юридичні особи з ПДВ</td><td>від 9 000 грн</td></tr>
+                            <tr><td>Юридичні особи без ПДВ</td><td>від 7 000 грн</td></tr>
+                            <tr><td>Головний бухгалтер на аутсорсингу</td><td>від 6 000 грн</td></tr>
+                            <tr><td>ФОП на єдиному податку</td><td>від 1 100 грн</td></tr>
+                        </tbody>
+                    </table>
+                    Остаточна вартість залежить від специфіки діяльності, обсягу операцій, кількості працівників та переліку необхідних послуг.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>Чи потрібен вам доступ до моєї 1С / BAS / іншої облікової системи?</summary>
+                <summary>Чи потрібно змінювати нашу бухгалтерську програму?</summary>
                 <div class="faq-answer">
-                    Працюємо з вашою існуючою системою (1С, BAS, M.E.Doc, FlyDoc, FREDO) або налаштовуємо свою — як вам зручніше.
-                    Доступ передається через захищене з'єднання, з обмеженими правами і фіксацією дій.
+                    Не обов’язково. Працюємо з BAS та іншими обліковими програмами за попереднім погодженням. На початку співпраці визначаємо оптимальний формат роботи з вашою бухгалтерською базою.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>Як передаємо документи? Чи треба приїжджати в офіс?</summary>
+                <summary>Чи можна співпрацювати з вами повністю дистанційно?</summary>
                 <div class="faq-answer">
-                    100% онлайн: Telegram / Viber / email / хмарне сховище. Договори підписуємо ЕЦП.
-                    Якщо комфортніше особисто — можна і в офісі у Пісочині (вул. Дачна 39).
+                    Так. Працюємо з клієнтами по всій Україні. Організовуємо електронний документообіг, погоджуємо канали комунікації та підписуємо документи за допомогою КЕП. За потреби можливі особисті зустрічі.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>Що з конфіденційністю даних?</summary>
+                <summary>Як ви забезпечуєте конфіденційність інформації?</summary>
                 <div class="faq-answer">
-                    Підписуємо NDA на старті. Доступ до вашого обліку — тільки у спеціалістів, що ведуть ваш бізнес.
-                    Дотримуємось ЗУ «Про захист персональних даних». У договорі прописана фінансова відповідальність за порушення конфіденційності.
+                    Умови конфіденційності закріплюємо в договорі. Погоджуємо порядок доступу до бухгалтерської інформації та дотримуємося правил роботи з персональними даними й комерційною таємницею.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>Що буде, якщо перейдемо до вас від іншого бухгалтера?</summary>
+                <summary>Як перейти до вас від іншого бухгалтера?</summary>
                 <div class="faq-answer">
-                    Типовий сценарій: <strong>експрес-аудит → план виправлення → відновлення обліку (за потреби) → постійний супровід</strong>.
-                    На етапі аудиту чесно показуємо, що знайшли, і обговорюємо обсяг робіт. Без раптових рахунків.
+                    Допомагаємо організувати передачу справ, визначаємо перелік необхідних документів та доступів, оцінюємо стан обліку. За потреби погоджуємо окремий план відновлення бухгалтерії. Після цього розпочинаємо постійний супровід.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>А якщо термінове питання після робочого часу?</summary>
+                <summary>У нас є бухгалтер. Чи можемо ми передати вам лише частину роботи?</summary>
                 <div class="faq-answer">
-                    У робочий час (<strong>Пн-Пт 9:00–18:00</strong>) відповідаємо за 1–2 години. Поза робочим часом — пишіть у Telegram, відповідь буде наступного ранку.
-                    Дійсно термінові ситуації (запит податкової, блокування ПН) — реагуємо одразу.
+                    Так. Пропонуємо послугу головного бухгалтера на аутсорсингу. Ваш працівник може продовжувати працювати з первинними документами та поточними операціями, а ми забезпечимо погоджений обсяг контролю обліку, податкового супроводу, закриття періодів та звітності.
                 </div>
             </details>
 
             <details class="faq-item reveal">
-                <summary>Чи підкажете, як законно зменшити податки?</summary>
+                <summary>Чи допомагаєте ви оптимізувати податкове навантаження?</summary>
                 <div class="faq-answer">
-                    Так — це частина супроводу. Вибір оптимальної системи оподаткування, групи ЄП, використання пільг, коректне оформлення витрат.
-                    Усе виключно в межах законодавства — без «сірих» схем.
+                    Аналізуємо систему оподаткування та можливості законного зменшення податкового навантаження з урахуванням специфіки вашого бізнесу. Працюємо виключно в межах чинного законодавства.
                 </div>
             </details>
         </div>
@@ -610,14 +617,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="container cta-wrap">
         <div class="cta-left">
 
-            <h2>Залиште заявку — і ми зателефонуємо Вам</h2>
-            <p>На <strong>консультації</strong> ви отримаєте:</p>
+            <span class="eyebrow">Перший крок до порядку в бухгалтерії</span>
+            <h2>Давайте обговоримо бухгалтерію вашого бізнесу</h2>
+            <p>Залиште заявку на безкоштовну зустріч-знайомство. Ми зв’яжемося з вами та обговоримо можливості співпраці.</p>
             <ul class="cta-bullets">
-                <li>Експрес-аналіз поточного стану обліку</li>
-                <li>Підбір оптимального пакету і системи оподаткування</li>
-                <li>Точну вартість супроводу для вашого бізнесу</li>
-                <li>План дій на найближчий місяць</li>
+                <li>Познайомимося з вашим бізнесом та його потребами</li>
+                <li>Визначимо, які бухгалтерські послуги вам необхідні</li>
+                <li>Запропонуємо оптимальний формат співпраці</li>
+                <li>Обговоримо орієнтовну вартість та наступні кроки</li>
             </ul>
+            <p class="cta-note">Зустріч-знайомство безкоштовна та не зобов’язує вас до співпраці.</p>
 
             <div class="cta-or">
                 <span class="cta-or-label">Або зв'яжіться напряму:</span>
@@ -629,40 +638,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <form class="form-card" id="form" novalidate>
-            <h3>Запис на консультацію</h3>
+            <h3>Обговорити співпрацю</h3>
 
             <input type="text" name="website" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="form-row">
-                <label for="fName">Ім'я *</label>
+                <label for="fName">Ваше ім’я *</label>
                 <input type="text" id="fName" name="name" required autocomplete="name">
             </div>
 
             <div class="form-row">
-                <label for="fPhone">Телефон *</label>
+                <label for="fPhone">Номер телефону *</label>
                 <input type="tel" id="fPhone" name="phone" required placeholder="+38 (0__) ___-__-__" autocomplete="tel">
             </div>
 
             <div class="form-row">
-                <label for="fService">Що цікавить?</label>
+                <label for="fService">Яка послуга вас цікавить?</label>
                 <select id="fService" name="service">
                     <option value="">— Оберіть напрям —</option>
-                    <option value="Бухгалтерський супровід">Бухгалтерський супровід</option>
-                    <option value="Податковий супровід">Податковий супровід</option>
-                    <option value="Кадровий облік">Кадровий облік</option>
-                    <option value="Експрес-аудит">Експрес-аудит</option>
-                    <option value="Відкриття/закриття ФОП">Відкриття / закриття ФОП</option>
-                    <option value="Підключення ПРРО">Підключення ПРРО</option>
-                    <option value="Консультація">Консультація</option>
+                    <option value="Бухгалтерський супровід ТОВ">Бухгалтерський супровід ТОВ</option>
+                    <option value="Головний бухгалтер на аутсорсингу">Головний бухгалтер на аутсорсингу</option>
+                    <option value="Бухгалтерський супровід ФОП">Бухгалтерський супровід ФОП</option>
+                    <option value="Відновлення обліку">Відновлення обліку</option>
+                    <option value="Разова послуга або консультація">Разова послуга або консультація</option>
                 </select>
             </div>
 
             <div class="form-row">
-                <label for="fMessage">Опишіть ситуацію (не обов'язково)</label>
-                <textarea id="fMessage" name="message" rows="3" placeholder="Кілька слів про ваш бізнес або питання..."></textarea>
+                <label for="fMessage">Кілька слів про ваш бізнес (необов’язково)</label>
+                <textarea id="fMessage" name="message" rows="3" placeholder="Сфера діяльності, система оподаткування, ваші потреби…"></textarea>
             </div>
 
             <input type="hidden" name="package" id="fPackage" value="">
+            <input type="hidden" name="formToken" value="<?= Yii::$container->get(ConsultingFormToken::class)->issue() ?>">
 
             <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Залишити заявку</button>
 
@@ -679,18 +687,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="footer-brand">
                 <div class="footer-brand-logo">
                     <img src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
-                    <strong>Бухгалтерська агенція "ЛЕВ"</strong>
+                    <strong>Бухгалтерська агенція «ЛЕВ»</strong>
                 </div>
-                <p class="footer-tagline">Наш супровід - Ваш спокій</p>
+                <p class="footer-tagline">Порядок та відповідальність — основа стабільного бізнесу</p>
+                <p class="footer-values">Лад • Експертність • Відповідальність</p>
             </div>
 
             <div>
                 <h4>Послуги</h4>
                 <ul>
-                    <li><a href="#services">Бухгалтерський облік</a></li>
-                    <li><a href="#services">Податковий супровід</a></li>
-                    <li><a href="#services">Кадровий облік</a></li>
-                    <li><a href="#services">Аудит і консультації</a></li>
+                    <li><a href="#services">Бухгалтерський супровід ТОВ</a></li>
+                    <li><a href="#services">Головний бухгалтер на аутсорсингу</a></li>
+                    <li><a href="#services">Бухгалтерський супровід ФОП</a></li>
+                    <li><a href="#services">Консультації та разові послуги</a></li>
                 </ul>
             </div>
 
@@ -699,8 +708,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <ul>
                     <li><a href="tel:+380986073304">+38 (098) 607-33-04</a></li>
                     <li><a href="mailto:lev.buh.agency@gmail.com">lev.buh.agency@gmail.com</a></li>
-                    <li>смт Пісочин, вул. Дачна 39</li>
-                    <li>Пн-Пт 9:00 — 18:00</li>
+                    <li>Харків та вся Україна</li>
+                    <li>Пн–Пт 9:00–18:00</li>
                 </ul>
             </div>
 
@@ -725,7 +734,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="footer-bottom">
             <div>
-                © <span id="footerYear">2026</span> Бухгалтерська агенція ЛЕВ. Усі права захищені.
+                © <span id="footerYear">2026</span> Бухгалтерська агенція «ЛЕВ».
             </div>
         </div>
     </div>
