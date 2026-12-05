@@ -14,6 +14,10 @@ $this->registerLinkTag(['rel' => 'canonical', 'href' => Url::canonical()]);
 $this->registerLinkTag(['rel' => 'alternate', 'hreflang' => 'uk', 'href' => Url::to(['', 'lang' => 'uk'], true)]);
 $this->registerLinkTag(['rel' => 'alternate', 'hreflang' => 'ru', 'href' => Url::to(['', 'lang' => 'ru'], true)]);
 $this->registerLinkTag(['rel' => 'alternate', 'hreflang' => 'x-default', 'href' => Url::canonical()]);
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => '/favicon.ico', 'sizes' => '48x48']);
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/png', 'href' => '/favicon-96x96.png', 'sizes' => '96x96']);
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/png', 'href' => '/favicon-192x192.png', 'sizes' => '192x192']);
+$this->registerLinkTag(['rel' => 'apple-touch-icon', 'href' => '/apple-touch-icon.png', 'sizes' => '180x180']);
 // Для каждой страницы свой !!!
 //$this->registerMetaTag(['name' => 'description', 'content' => Yii::t('app', 'Опис сайту українською')]);
 
