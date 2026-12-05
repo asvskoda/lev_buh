@@ -5,7 +5,7 @@
 
 
 #main-fon {
-    background-image: url('../images/main/first.webp');
+    background-image: url('../images/main/banner-team-office.webp');
     min-height: 700px;
     background-repeat: no-repeat;
     background-size: cover;
@@ -14,6 +14,10 @@
     border-bottom-right-radius: 100px;
     padding: 4% 0 7% 10%;
     font-size: 66px;
+}
+
+.main-fon__photo {
+    display: none;
 }
 
 .lev-font-color {
@@ -70,6 +74,20 @@
     margin-top: -30px;
     display: flex;
     flex-direction: column;
+    flex: 0 0 100%;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.about_us p {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 16px;
+    text-align: left;
+}
+
+.about_us strong {
+    color: #174b23;
 }
 
 .content-block {
@@ -204,22 +222,42 @@
     }
 
     #main-fon {
-        min-height: 7em;
-        background-position: center;
-        padding: 30px;
+        min-height: 0;
+        background-image: none;
+        background-color: #004b22;
+        padding: 0;
         text-align: left;
-        border-bottom-left-radius: 50px;
-        border-bottom-right-radius: 50px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+        overflow: hidden;
+    }
+
+    #main-fon > .container {
+        padding: 28px 24px 30px;
     }
 
     .title-main {
-        font-size: 50%;
-        padding: 6% 0 0 5%;
+        font-size: 30px;
+        line-height: 1.2;
+        padding: 0;
     }
 
     .title-children {
-        font-size: 40%;
-        padding: 6% 0 0 5%;
+        font-family: inherit;
+        font-size: 19px;
+        line-height: 1.4;
+        padding: 12px 0 0;
+    }
+
+    .consultation-appointment {
+        margin: 22px 0 0;
+    }
+
+    .main-fon__photo {
+        display: block;
+        height: 65vw;
+        max-height: 420px;
+        background: url('../images/main/banner-team-office-mobile.webp') center / cover no-repeat;
     }
 
     .content-block__bg {
@@ -243,6 +281,14 @@
         text-align: justify;
         text-indent: 25px;
         font-size: 16px;
+    }
+
+    .about_us {
+        font-size: 17px;
+    }
+
+    .about_us p {
+        margin-bottom: 12px;
     }
 
     .modal-button-consulting {

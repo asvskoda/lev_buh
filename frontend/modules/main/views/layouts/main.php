@@ -97,7 +97,7 @@ $currentParams = Yii::$app->request->getQueryParams();
                         <a class='header-navbar__contacts' href='tel:+380986073304'>
                             <span><?= Yii::t('app', "Ми на зв'язку") ?></span>
                             <span>+38 (098) 607-33-04</span>
-                            <small>Пн.-Пт. з 09:00 до 18:00</small>
+                            <small><?= Yii::t('app', 'Пн.-Пт. з 09:00 до 18:00') ?></small>
                         </a>
 
                         <?php if (!Yii::$app->user->isGuest): ?>
@@ -161,7 +161,7 @@ $currentParams = Yii::$app->request->getQueryParams();
                     <?= Html::img($myAssetBundle->baseUrl . '/images/icon-round.webp') ?>
                     <span class='cw'><?= Yii::t('app', 'Бухгалтерська агенція "ЛЕВ"') ?></span>
                 </a>
-                <span><?= Yii::t('app', 'Наш супровід - Ваш спокій') ?></span>
+                <span><?= Yii::t('app', 'Порядок та відповідальність — основа стабільного бізнесу') ?></span>
             </div>
             <div class='footer-contacts'>
                 <h2 class='footer-title'><?= Yii::t('app', 'Контакти') ?></h2>
@@ -187,7 +187,7 @@ $currentParams = Yii::$app->request->getQueryParams();
                         <i class='fa-brands fa-instagram cw'></i>
                     </a>
                     <a rel='noopener noreferrer' target='_blank'
-                       href='https://www.facebook.com/profile.php?id=61555635522199' class='social-icons-link'>
+                       href='https://www.facebook.com/profile.php?id=61557095614231' class='social-icons-link'>
                         <i class='fa-brands fa-facebook cw'></i>
                     </a>
                 </div>
@@ -196,7 +196,7 @@ $currentParams = Yii::$app->request->getQueryParams();
                 <h2 class='footer-title'><?= Yii::t('app', 'Адреса офісу') ?></h2>
                 <a class='cw td' href='/contact'>
                     <i class='fa-solid fa-location-dot'></i>
-                    <?= Yii::t('app', 'Харківська обл., смт Пісочин (с.Надточії), вул.Дачна 39') ?>
+                    <?= Yii::t('app', 'Харківська обл., смт Пісочин (с. Надточії), вул. Дачна, 39') ?>
                 </a>
             </div>
         </div>
