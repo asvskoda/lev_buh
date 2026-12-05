@@ -226,16 +226,20 @@ p { color: var(--text); }
 .nav-logo-site {
     min-width: 205px;
 }
-.nav-logo-img {
-    width: 76px;
-    height: 76px;
-    border-radius: 26px;
+.nav-logo-frame {
+    display: block;
+    border-radius: 30px;
     box-shadow: -3px 3px 20px -10px #397054;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.nav-logo:hover .nav-logo-img {
+.nav-logo-frame:hover {
     transform: scale(1.03) translateY(-0.5px);
     box-shadow: 3px 5px 10px 0 #397054;
+}
+.nav-logo-img {
+    display: block;
+    width: 76px;
+    height: 76px;
 }
 .nav-logo-svg {
     width: 42px;
@@ -938,7 +942,7 @@ p { color: var(--text); }
 }
 .audience-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-bottom: 40px;
 }
@@ -955,10 +959,11 @@ p { color: var(--text); }
     transform: translateY(-3px);
     box-shadow: var(--shadow);
 }
-.audience-emoji {
-    font-size: 2.4rem;
+.audience-icon {
+    display: flex;
+    justify-content: center;
+    color: var(--green-dark);
     margin-bottom: 14px;
-    line-height: 1;
 }
 .audience-card h3 {
     font-family: var(--font-body);
@@ -1544,7 +1549,7 @@ p { color: var(--text); }
     .calc-wrap { grid-template-columns: 1fr; }
     .calc-result { position: relative; top: auto; }
     .process-grid { grid-template-columns: repeat(2, 1fr); }
-    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .audience-grid { grid-template-columns: repeat(3, 1fr); }
     .values-grid { grid-template-columns: repeat(2, 1fr); }
     .guarantees-grid { grid-template-columns: repeat(2, 1fr); }
     .reviews-grid { grid-template-columns: 1fr; }
@@ -1572,6 +1577,7 @@ p { color: var(--text); }
 }
 
 @media (max-width: 768px) {
+    .audience-grid { grid-template-columns: 1fr; }
     .section,
     .pains, .services, .calc-section, .process,
     .audience, .values, .guarantees, .reviews, .faq, .cta-section {

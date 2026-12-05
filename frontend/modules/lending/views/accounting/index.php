@@ -68,7 +68,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="nav nav-site" aria-label="Головна навігація">
     <div class="container nav-wrap">
         <a href="/" class="nav-logo nav-logo-site" aria-label="ЛЕВ — на головну">
-            <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            <span class="nav-logo-frame">
+                <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            </span>
             <span class="nav-logo-text">
                 <strong>ЛЕВ</strong>
                 <span>Бухгалтерська агенція</span>
@@ -99,7 +101,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-head">
         <a href="/" class="nav-logo nav-logo-site" onclick="closeMobile()" aria-label="ЛЕВ — на головну">
-            <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            <span class="nav-logo-frame">
+                <img class="nav-logo-img" src="<?= $accountingAsset->baseUrl ?>/images/icon-round.webp" alt="ЛЕВ">
+            </span>
             <span class="nav-logo-text">
                 <strong>ЛЕВ</strong>
                 <span>Бухгалтерська агенція</span>
@@ -356,24 +360,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="audience-grid">
             <div class="audience-card reveal">
-                <div class="audience-emoji" aria-hidden="true">🏢</div>
+                <div class="audience-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></div>
                 <h3>Підприємства з ПДВ</h3>
-                <p>ТОВ, яким потрібен професійний бухгалтерський і податковий супровід та контроль ПДВ.</p>
+                <p>Комплексний бухгалтерський та податковий супровід, контроль ПДВ, звітності та податкових ризиків.</p>
             </div>
             <div class="audience-card reveal">
-                <div class="audience-emoji" aria-hidden="true">🏪</div>
-                <h3>Малий бізнес без ПДВ</h3>
-                <p>Підприємства, які хочуть делегувати бухгалтерію та не утримувати власного головного бухгалтера.</p>
+                <div class="audience-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></div>
+                <h3>Підприємства без ПДВ</h3>
+                <p>Професійне ведення бухгалтерії без необхідності утримувати штатного головного бухгалтера.</p>
             </div>
             <div class="audience-card reveal">
-                <div class="audience-emoji" aria-hidden="true">💼</div>
+                <div class="audience-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></div>
                 <h3>Фізичні особи — підприємці</h3>
-                <p>ФОП на єдиному податку, з найманими працівниками та без них.</p>
-            </div>
-            <div class="audience-card reveal">
-                <div class="audience-emoji" aria-hidden="true">🤝</div>
-                <h3>Неприбуткові організації</h3>
-                <p>Громадські організації, облік грантових коштів, цільового фінансування та звітності.</p>
+                <p>Бухгалтерський супровід ФОП на єдиному податку, з найманими працівниками та без них.</p>
             </div>
         </div>
 

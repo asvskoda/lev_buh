@@ -8,7 +8,7 @@ use yii\web\View;
 /** @var View $this */
 /** @var string $content */
 
-$accountingAsset = AccountingAsset::register($this);
+AccountingAsset::register($this);
 
 $this->registerLinkTag(['rel' => 'canonical', 'href' => Url::canonical()]);
 $this->registerLinkTag(['rel' => 'preconnect', 'href' => 'https://fonts.googleapis.com']);
@@ -17,11 +17,11 @@ $this->registerLinkTag([
     'rel' => 'stylesheet',
     'href' => 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap',
 ]);
-$this->registerLinkTag([
-    'rel' => 'icon',
-    'type' => 'image/webp',
-    'href' => $accountingAsset->baseUrl . '/images/icon-round.webp',
-]);
+// Иконки сайта — те же, что на главной странице
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => '/favicon.ico', 'sizes' => '48x48']);
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/png', 'href' => '/favicon-96x96.png', 'sizes' => '96x96']);
+$this->registerLinkTag(['rel' => 'icon', 'type' => 'image/png', 'href' => '/favicon-192x192.png', 'sizes' => '192x192']);
+$this->registerLinkTag(['rel' => 'apple-touch-icon', 'href' => '/apple-touch-icon.png', 'sizes' => '180x180']);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
